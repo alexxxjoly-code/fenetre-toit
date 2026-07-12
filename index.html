@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fenêtre de Toit — Brillon</title>
+    <style>
+        :root {
+            --bg:          #0C0F18;
+            --surface:     #141928;
+            --card:        #1C2438;
+            --border:      #252D40;
+            --text:        #C8D4E8;
+            --muted:       #546280;
+            --accent-open: #1ECFA0;
+            --accent-close:#FF6B55;
+            --glow-open:   rgba(30,207,160,.15);
+            --glow-close:  rgba(255,107,85,.15);
+            --temp-cool:   #5EAEFF;
+            --temp-hot:    #FF8C42;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg:          #EFF3FA;
+                --surface:     #FFFFFF;
+                --card:        #E4EAF5;
+                --border:      #CDD6E8;
+                --text:        #1A2440;
+                --muted:       #7888A8;
+                --accent-open: #0CA87A;
+                --accent-close:#D94F38;
+                --glow-open:   rgba(12,168,122,.10);
+                --glow-close:  rgba(217,79,56,.10);
+                --temp-cool:   #1D6FCC;
+                --temp-hot:    #C05A10;
+            }
+        }
+
+        :root[data-theme="light"] {
+            --bg:          #EFF3FA;
+            --surface:     #FFFFFF;
+            --card:        #E4EAF5;
+            --border:      #CDD6E8;
+            --text:        #1A2440;
+            --muted:       #7888A8;
+            --accent-open: #0CA87A;
+            --accent-close:#D94F38;
+            --glow-open:   rgba(12,168,122,.10);
+            --glow-close:  rgba(217,79,56,.10);
+            --temp-cool:   #1D6FCC;
+            --temp-hot:    #C05A10;
+        }
+
+        :root[data-theme="dark"] {
+            --bg:          #0C0F18;
+            --surface:     #141928;
+            --card:        #1C2438;
+            --border:      #252D40;
+            --text:        #C8D4E8;
+            --muted:       #546280;
+            --accent-open: #1ECFA0;
+            --accent-close:#FF6B55;
+            --glow-open:   rgba(30,207,160,.15);
+            --glow-close:  rgba(255,107,85,.15);
+            --temp-cool:   #5EAEFF;
+            --temp-hot:    #FF8C42;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 24px 16px 40px;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 360px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* ── Top bar ── */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2px;
+        }
+
+        .location {
+            font-size: .7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .09em;
+            color: var(--muted);
+        }
+
+        .clock {
+            font-size: .7rem;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ── Main verdict ── */
+        .verdict {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 18px;
+            padding: 28px 24px 24px;
+            transition: background .35s, border-color .35s;
+        }
+
+        .verdict.open  { background: var(--glow-open);  border-color: var(--accent-open); }
+        .verdict.close { background: var(--glow-close); border-color: var(--accent-close); }
+
+        .verdict-eyebrow {
+            font-size: .62rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .11em;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .verdict-answer {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -.03em;
+            line-height: 1;
+            color: var(--muted);
+            transition: color .35s;
+            margin-bottom: 10px;
+        }
+
+        .verdict.open  .verdict-answer { color: var(--accent-open); }
+        .verdict.close .verdict-answer { color: var(--accent-close); }
+
+        .verdict-reason {
+            font-size: .84rem;
+            line-height: 1.55;
+            color: var(--text);
+            opacity: .85;
+        }
+
+        /* ── Stats 2×2 ── */
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .stat {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+
+        .stat-label {
+            font-size: .62rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .09em;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .stat-number {
+            font-size: 1.65rem;
+            font-weight: 700;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-unit {
+            font-size: .85rem;
+            font-weight: 400;
+            color: var(--muted);
+            margin-left: 1px;
+        }
+
+        .stat-sub {
+            font-size: .68rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* ── Hourly strip ── */
+        .hours-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 14px 12px;
+        }
+
+        .hours-eyebrow {
+            font-size: .62rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .09em;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+        }
+
+        .hour {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            padding: 8px 4px;
+            border-radius: 8px;
+            background: var(--card);
+        }
+
+        .hour.good {
+            background: var(--glow-open);
+            outline: 1px solid var(--accent-open);
+        }
+
+        .hour.now {
+            outline: 2px solid var(--text);
+        }
+
+        .hour-h    { font-size: .58rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+        .hour-icon { font-size: .9rem; line-height: 1; }
+        .hour-t    { font-size: .68rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .hour.good .hour-t { color: var(--accent-open); }
+
+        /* ── Refresh button ── */
+        .refresh {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 13px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: .84rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background .18s;
+        }
+
+        .refresh:hover  { background: var(--card); }
+        .refresh:active { transform: scale(.98); }
+
+        .refresh .spin { display: inline-block; }
+        .refresh.loading .spin { animation: spin .8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .error {
+            font-size: .78rem;
+            color: var(--accent-close);
+            text-align: center;
+            padding: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .refresh.loading .spin { animation: none; }
+            .verdict, .verdict-answer { transition: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+
+    <div class="topbar">
+        <span class="location">📍 Brillon, Nord</span>
+        <span class="clock" id="clock"></span>
+    </div>
+
+    <div class="verdict" id="verdict">
+        <div class="verdict-eyebrow">Ma fenêtre de toit</div>
+        <div class="verdict-answer" id="v-answer">···</div>
+        <div class="verdict-reason" id="v-reason">Chargement de la météo…</div>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-label">Dehors</div>
+            <div class="stat-number" id="s-out" style="color:var(--temp-cool)">
+                --<span class="stat-unit">°C</span>
+            </div>
+            <div class="stat-sub" id="s-feels"></div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">Chambre estimée</div>
+            <div class="stat-number" id="s-in" style="color:var(--temp-hot)">
+                --<span class="stat-unit">°C</span>
+            </div>
+            <div class="stat-sub">Sous les combles</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">Humidité</div>
+            <div class="stat-number" id="s-humid">
+                --<span class="stat-unit">%</span>
+            </div>
+            <div class="stat-sub" id="s-humid-sub"></div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">Risque pluie (2h)</div>
+            <div class="stat-number" id="s-rain">
+                --<span class="stat-unit">%</span>
+            </div>
+            <div class="stat-sub" id="s-rain-sub"></div>
+        </div>
+    </div>
+
+    <div class="hours-wrap">
+        <div class="hours-eyebrow">Prochaines heures</div>
+        <div class="hours-grid" id="hours"></div>
+    </div>
+
+    <button class="refresh" id="btn" onclick="load()">
+        <span class="spin">↺</span> Actualiser
+    </button>
+
+    <div class="error" id="err" style="display:none"></div>
+
+</div>
+<script>
+    const LAT = 50.4300, LON = 3.2260;
+
+    /* Attic temp bonus vs. outside, by hour */
+    function bonus(h) {
+        if (h >= 12 && h <= 16) return 14;
+        if (h === 11 || h === 17) return 11;
+        if (h === 10 || h === 18) return 8;
+        if (h ===  9 || h === 19) return 5;
+        if (h >= 20 && h <= 22) return 3;
+        return 1;
+    }
+
+    function wx(code) {
+        if (code === 0)  return '☀️';
+        if (code <= 2)   return '🌤️';
+        if (code <= 3)   return '☁️';
+        if (code <= 49)  return '🌫️';
+        if (code <= 67)  return '🌧️';
+        if (code <= 77)  return '🌨️';
+        if (code <= 82)  return '🌦️';
+        return '⛈️';
+    }
+
+    /* Live clock */
+    function tick() {
+        document.getElementById('clock').textContent =
+            new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+    }
+    tick(); setInterval(tick, 1000);
+
+    async function load() {
+        const btn = document.getElementById('btn');
+        btn.classList.add('loading');
+        document.getElementById('err').style.display = 'none';
+
+        const vEl   = document.getElementById('verdict');
+        const ansEl = document.getElementById('v-answer');
+        const resEl = document.getElementById('v-reason');
+        vEl.className = 'verdict';
+        ansEl.textContent = '···';
+        resEl.textContent = 'Chargement…';
+
+        try {
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}`
+                + `&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m`
+                + `&hourly=temperature_2m,precipitation_probability,weather_code`
+                + `&timezone=Europe%2FParis&forecast_days=1`;
+
+            const r = await fetch(url);
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            const d = await r.json();
+
+            const c  = d.current;
+            const hl = d.hourly;
+            const now = new Date();
+            const h  = now.getHours();
+
+            const tOut   = c.temperature_2m;
+            const feels  = c.apparent_temperature;
+            const humid  = c.relative_humidity_2m;
+            const precip = c.precipitation;
+            const tIn    = tOut + bonus(h);
+
+            /* Rain in next 2 hours */
+            const rp = [0,1,2].map(i => hl.precipitation_probability[h + i] ?? 0);
+            const maxRain = Math.max(...rp);
+
+            /* Decision */
+            const isRaining  = precip > 0.1 || c.weather_code >= 51;
+            const rainComing = maxRain > 40;
+            const tooCool    = tOut >= tIn - 2;
+            const tooDamp    = humid > 82;
+
+            const open = !isRaining && !rainComing && !tooCool && !tooDamp;
+            vEl.className = 'verdict ' + (open ? 'open' : 'close');
+
+            if (open) {
+                ansEl.textContent = '↑ OUVREZ';
+                resEl.textContent = `Dehors (${tOut.toFixed(1)}°C) est ${(tIn - tOut).toFixed(1)}°C plus frais que votre chambre — profitez-en !`;
+            } else if (isRaining) {
+                ansEl.textContent = '↓ FERMEZ';
+                resEl.textContent = 'Il pleut en ce moment — gardez la fenêtre fermée.';
+            } else if (rainComing) {
+                ansEl.textContent = '↓ FERMEZ';
+                resEl.textContent = `Pluie probable dans 2h (${maxRain}%) — attendez avant d'ouvrir.`;
+            } else if (tooCool) {
+                ansEl.textContent = '↓ FERMEZ';
+                resEl.textContent = `Dehors (${tOut.toFixed(1)}°C) n'est pas assez frais pour rafraîchir votre chambre.`;
+            } else {
+                ansEl.textContent = '↓ FERMEZ';
+                resEl.textContent = `Humidité trop élevée (${humid}%) — risque de condensation.`;
+            }
+
+            /* Stats */
+            document.getElementById('s-out').innerHTML   = `${tOut.toFixed(1)}<span class="stat-unit">°C</span>`;
+            document.getElementById('s-feels').textContent = `Ressenti ${feels.toFixed(0)}°C`;
+            document.getElementById('s-in').innerHTML    = `≥${tIn.toFixed(0)}<span class="stat-unit">°C</span>`;
+            document.getElementById('s-humid').innerHTML = `${humid}<span class="stat-unit">%</span>`;
+            document.getElementById('s-humid-sub').textContent = humid > 80 ? '⚠ Trop humide' : humid > 65 ? 'Correct' : 'Sec';
+            document.getElementById('s-rain').innerHTML  = `${maxRain}<span class="stat-unit">%</span>`;
+            document.getElementById('s-rain-sub').textContent = maxRain > 60 ? '⚠ Attention !' : maxRain > 30 ? 'Possible' : 'Peu probable';
+
+            /* Hourly strip: next 6 hours */
+            const grid = document.getElementById('hours');
+            grid.innerHTML = '';
+            for (let i = 0; i < 6; i++) {
+                const idx = h + i;
+                if (idx >= 24) break;
+                const ht  = hl.temperature_2m[idx];
+                const hp  = hl.precipitation_probability[idx] ?? 0;
+                const hc  = hl.weather_code[idx];
+                const good = ht < tIn - 2 && hp < 40;
+                const el  = document.createElement('div');
+                el.className = `hour${good ? ' good' : ''}${i === 0 ? ' now' : ''}`;
+                el.innerHTML = `<span class="hour-h">${idx}h</span>`
+                             + `<span class="hour-icon">${wx(hc)}</span>`
+                             + `<span class="hour-t">${ht.toFixed(0)}°</span>`;
+                grid.appendChild(el);
+            }
+
+        } catch (e) {
+            document.getElementById('verdict').className = 'verdict close';
+            document.getElementById('v-answer').textContent = '⚠';
+            document.getElementById('v-reason').textContent = 'Impossible de charger la météo.';
+            document.getElementById('err').textContent = 'Vérifiez votre connexion et réessayez.';
+            document.getElementById('err').style.display = 'block';
+            console.error(e);
+        } finally {
+            btn.classList.remove('loading');
+        }
+    }
+
+    load();
+    setInterval(load, 15 * 60 * 1000); /* auto-refresh toutes les 15 min */
+</script>
+</body>
+</html>
