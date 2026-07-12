@@ -1,0 +1,13 @@
+{
+  "name": "Fenêtre de Toit — Brillon",
+  "short_name": "Fenêtre",
+  "description": "Quand ouvrir ma fenêtre de toit ?",
+  "start_url": "/fenetre-toit/",
+  "scope": "/fenetre-toit/",
+  "display": "standalone",
+  "background_color": "#0C0F18",
+  "theme_color": "#0C0F18",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

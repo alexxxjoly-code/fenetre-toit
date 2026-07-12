@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fenêtre de Toit — Brillon</title>
+    <link rel="manifest" href="/fenetre-toit/manifest.json">
+    <meta name="theme-color" content="#0C0F18">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Fenêtre">
+    <link rel="apple-touch-icon" href="/fenetre-toit/icon.svg">
     <style>
         :root {
             --bg:           #0C0F18;
@@ -85,152 +91,108 @@
             padding: 20px 16px 40px;
         }
 
-        .app {
-            width: 100%;
-            max-width: 360px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+        .app { width:100%; max-width:360px; display:flex; flex-direction:column; gap:10px; }
 
-        /* ── Top bar ── */
-        .topbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 2px;
-        }
+        /* Top bar */
+        .topbar { display:flex; align-items:center; justify-content:space-between; padding:0 2px; }
         .location { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); }
         .clock    { font-size:.7rem; color:var(--muted); font-variant-numeric:tabular-nums; }
 
-        /* ── Storm alert ── */
+        /* Storm alert */
         .storm-alert {
-            display: none;
-            background: var(--glow-close);
-            border: 1.5px solid var(--accent-close);
-            border-radius: 14px;
-            padding: 14px 18px;
-            font-size: .88rem;
-            font-weight: 700;
-            color: var(--accent-close);
-            text-align: center;
-            letter-spacing: .01em;
-            animation: pulse 2s ease-in-out infinite;
+            display:none; background:var(--glow-close); border:1.5px solid var(--accent-close);
+            border-radius:14px; padding:14px 18px; font-size:.88rem; font-weight:700;
+            color:var(--accent-close); text-align:center;
+            animation:pulse 2s ease-in-out infinite;
         }
-        .storm-alert.visible { display: block; }
-        @keyframes pulse {
-            0%,100% { opacity: 1; }
-            50%      { opacity: .7; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .storm-alert { animation: none; }
-        }
+        .storm-alert.visible { display:block; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.65} }
 
-        /* ── Main verdict ── */
+        /* Main verdict */
         .verdict {
-            background: var(--surface);
-            border: 1.5px solid var(--border);
-            border-radius: 18px;
-            padding: 26px 24px 22px;
-            transition: background .35s, border-color .35s;
+            background:var(--surface); border:1.5px solid var(--border);
+            border-radius:18px; padding:26px 24px 22px;
+            transition:background .35s, border-color .35s;
         }
-        .verdict.open  { background: var(--glow-open);  border-color: var(--accent-open); }
-        .verdict.close { background: var(--glow-close); border-color: var(--accent-close); }
-
-        .verdict-eyebrow {
-            font-size:.62rem; font-weight:700; text-transform:uppercase;
-            letter-spacing:.11em; color:var(--muted); margin-bottom:10px;
-        }
-        .verdict-answer {
-            font-size:2.6rem; font-weight:800; letter-spacing:-.03em;
-            line-height:1; color:var(--muted); transition:color .35s; margin-bottom:10px;
-        }
-        .verdict.open  .verdict-answer { color: var(--accent-open); }
-        .verdict.close .verdict-answer { color: var(--accent-close); }
+        .verdict.open  { background:var(--glow-open);  border-color:var(--accent-open); }
+        .verdict.close { background:var(--glow-close); border-color:var(--accent-close); }
+        .verdict-eyebrow { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.11em; color:var(--muted); margin-bottom:10px; }
+        .verdict-answer  { font-size:2.6rem; font-weight:800; letter-spacing:-.03em; line-height:1; color:var(--muted); transition:color .35s; margin-bottom:10px; }
+        .verdict.open  .verdict-answer { color:var(--accent-open); }
+        .verdict.close .verdict-answer { color:var(--accent-close); }
         .verdict-reason { font-size:.84rem; line-height:1.55; color:var(--text); opacity:.85; }
 
-        /* ── Stats 2×2 ── */
+        /* Stats */
         .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-        .stat {
-            background:var(--surface); border:1px solid var(--border);
-            border-radius:14px; padding:14px 16px;
-        }
-        .stat-label {
-            font-size:.62rem; font-weight:700; text-transform:uppercase;
-            letter-spacing:.09em; color:var(--muted); margin-bottom:6px;
-        }
-        .stat-number {
-            font-size:1.65rem; font-weight:700; line-height:1;
-            font-variant-numeric:tabular-nums;
-        }
-        .stat-unit { font-size:.85rem; font-weight:400; color:var(--muted); margin-left:1px; }
-        .stat-sub  { font-size:.68rem; color:var(--muted); margin-top:4px; }
+        .stat  { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px 16px; }
+        .stat-label  { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); margin-bottom:6px; }
+        .stat-number { font-size:1.65rem; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
+        .stat-unit   { font-size:.85rem; font-weight:400; color:var(--muted); margin-left:1px; }
+        .stat-sub    { font-size:.68rem; color:var(--muted); margin-top:4px; }
 
-        /* ── Hourly strip ── */
-        .hours-wrap {
-            background:var(--surface); border:1px solid var(--border);
-            border-radius:14px; padding:14px 14px 12px;
-        }
-        .section-label {
-            font-size:.62rem; font-weight:700; text-transform:uppercase;
-            letter-spacing:.09em; color:var(--muted); margin-bottom:10px;
-        }
-        .hours-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
-        .hour {
-            display:flex; flex-direction:column; align-items:center;
-            gap:3px; padding:8px 4px; border-radius:8px; background:var(--card);
-        }
-        .hour.good { background:var(--glow-open); outline:1px solid var(--accent-open); }
-        .hour.now  { outline:2px solid var(--text); }
-        .hour-h    { font-size:.58rem; color:var(--muted); font-variant-numeric:tabular-nums; }
-        .hour-icon { font-size:.9rem; line-height:1; }
-        .hour-t    { font-size:.68rem; font-weight:700; font-variant-numeric:tabular-nums; }
+        /* Hourly strip */
+        .hours-wrap  { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px 14px 12px; }
+        .section-label { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); margin-bottom:10px; }
+        .hours-grid  { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
+        .hour        { display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 4px; border-radius:8px; background:var(--card); }
+        .hour.good   { background:var(--glow-open); outline:1px solid var(--accent-open); }
+        .hour.now    { outline:2px solid var(--text); }
+        .hour-h      { font-size:.58rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+        .hour-icon   { font-size:.9rem; line-height:1; }
+        .hour-t      { font-size:.68rem; font-weight:700; font-variant-numeric:tabular-nums; }
         .hour.good .hour-t { color:var(--accent-open); }
 
-        /* ── Cette nuit ── */
+        /* Rappel */
+        .remind-wrap { display:none; }
+        .remind-wrap.visible { display:block; }
+
+        .remind-btn {
+            width:100%; padding:14px 18px;
+            background:var(--surface); border:1.5px solid var(--border);
+            border-radius:14px; color:var(--text);
+            font-size:.88rem; font-weight:600; font-family:inherit;
+            cursor:pointer; transition:border-color .2s, color .2s, background .2s;
+            display:flex; align-items:center; justify-content:center; gap:8px;
+        }
+        .remind-btn:hover { border-color:var(--accent-open); color:var(--accent-open); }
+        .remind-btn.set   { border-color:var(--accent-open); color:var(--accent-open); background:var(--glow-open); }
+        .remind-btn.denied { border-color:var(--accent-close); color:var(--accent-close); cursor:default; }
+
+        /* Cette nuit */
         .night-card {
             background:var(--surface); border:1.5px solid var(--border);
             border-radius:16px; padding:18px 20px;
-            transition: background .35s, border-color .35s;
+            transition:background .35s, border-color .35s;
         }
-        .night-card.oui  { background:var(--glow-open);  border-color:var(--accent-open); }
-        .night-card.non  { background:var(--glow-close); border-color:var(--accent-close); }
-        .night-card.bof  { background:var(--glow-warn);  border-color:var(--accent-warn); }
-
-        .night-top { display:flex; align-items:baseline; gap:10px; margin-bottom:6px; }
-        .night-verdict {
-            font-size:1.5rem; font-weight:800; letter-spacing:-.02em;
-        }
+        .night-card.oui { background:var(--glow-open);  border-color:var(--accent-open); }
+        .night-card.non { background:var(--glow-close); border-color:var(--accent-close); }
+        .night-card.bof { background:var(--glow-warn);  border-color:var(--accent-warn); }
+        .night-top      { display:flex; align-items:baseline; gap:10px; margin-bottom:6px; }
+        .night-label    { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); }
+        .night-verdict  { font-size:1.5rem; font-weight:800; letter-spacing:-.02em; }
         .night-card.oui .night-verdict { color:var(--accent-open); }
         .night-card.non .night-verdict { color:var(--accent-close); }
         .night-card.bof .night-verdict { color:var(--accent-warn); }
+        .night-detail   { font-size:.8rem; color:var(--text); opacity:.8; line-height:1.5; }
+        .night-stats    { display:flex; gap:16px; margin-top:10px; }
+        .night-stat     { display:flex; flex-direction:column; gap:2px; }
+        .night-stat-val { font-size:1.1rem; font-weight:700; font-variant-numeric:tabular-nums; }
+        .night-stat-lbl { font-size:.6rem; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; }
 
-        .night-label {
-            font-size:.62rem; font-weight:700; text-transform:uppercase;
-            letter-spacing:.09em; color:var(--muted);
-        }
-        .night-detail { font-size:.8rem; color:var(--text); opacity:.8; line-height:1.5; }
-        .night-stats  { display:flex; gap:16px; margin-top:10px; }
-        .night-stat   { display:flex; flex-direction:column; gap:2px; }
-        .night-stat-val  { font-size:1.1rem; font-weight:700; font-variant-numeric:tabular-nums; }
-        .night-stat-lbl  { font-size:.6rem; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; }
-
-        /* ── Demain ── */
+        /* Demain */
         .tomorrow-card {
             background:var(--surface); border:1px solid var(--border);
             border-radius:14px; padding:14px 18px;
             display:flex; align-items:center; justify-content:space-between;
         }
-        .tomorrow-left { display:flex; flex-direction:column; gap:3px; }
-        .tomorrow-lbl  { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); }
-        .tomorrow-desc { font-size:.8rem; color:var(--text); opacity:.8; }
+        .tomorrow-left  { display:flex; flex-direction:column; gap:3px; }
+        .tomorrow-lbl   { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); }
+        .tomorrow-desc  { font-size:.8rem; color:var(--text); opacity:.8; }
         .tomorrow-right { display:flex; align-items:baseline; gap:4px; }
-        .tomorrow-temp {
-            font-size:1.9rem; font-weight:700; font-variant-numeric:tabular-nums;
-        }
-        .tomorrow-icon { font-size:1.4rem; }
+        .tomorrow-temp  { font-size:1.9rem; font-weight:700; font-variant-numeric:tabular-nums; }
+        .tomorrow-icon  { font-size:1.4rem; }
 
-        /* ── Refresh ── */
+        /* Refresh */
         .refresh {
             display:flex; align-items:center; justify-content:center; gap:8px;
             width:100%; padding:13px; background:var(--surface);
@@ -243,12 +205,13 @@
         .refresh .spin  { display:inline-block; }
         .refresh.loading .spin { animation:spin .8s linear infinite; }
         @keyframes spin { to { transform:rotate(360deg); } }
-        @media (prefers-reduced-motion:reduce) {
-            .refresh.loading .spin { animation:none; }
-            .verdict, .verdict-answer, .night-card { transition:none; }
-        }
 
         .error { font-size:.78rem; color:var(--accent-close); text-align:center; padding:4px; }
+
+        @media (prefers-reduced-motion:reduce) {
+            .storm-alert, .refresh.loading .spin { animation:none; }
+            .verdict, .verdict-answer, .night-card { transition:none; }
+        }
     </style>
 </head>
 <body>
@@ -259,17 +222,14 @@
         <span class="clock" id="clock"></span>
     </div>
 
-    <!-- Storm alert (hidden by default) -->
     <div class="storm-alert" id="storm-alert">⛈ ORAGE PRÉVU — FERMEZ LA FENÊTRE !</div>
 
-    <!-- Main verdict -->
     <div class="verdict" id="verdict">
         <div class="verdict-eyebrow">Ma fenêtre de toit</div>
         <div class="verdict-answer" id="v-answer">···</div>
         <div class="verdict-reason" id="v-reason">Chargement de la météo…</div>
     </div>
 
-    <!-- Stats -->
     <div class="stats">
         <div class="stat">
             <div class="stat-label">Dehors</div>
@@ -293,19 +253,24 @@
         </div>
     </div>
 
-    <!-- Hourly strip -->
     <div class="hours-wrap">
         <div class="section-label">Prochaines heures</div>
         <div class="hours-grid" id="hours"></div>
     </div>
 
-    <!-- Cette nuit -->
+    <!-- Rappel -->
+    <div class="remind-wrap" id="remind-wrap">
+        <button class="remind-btn" id="remind-btn" onclick="setReminder()">
+            ⏰ Me rappeler à <span id="remind-time">--</span> — <span id="remind-temp">--</span> dehors
+        </button>
+    </div>
+
     <div class="night-card" id="night-card">
         <div class="night-top">
             <span class="night-label">Laisser ouvert cette nuit ?</span>
         </div>
         <div class="night-verdict" id="night-verdict">···</div>
-        <div class="night-detail" id="night-detail">Chargement…</div>
+        <div class="night-detail"  id="night-detail">Chargement…</div>
         <div class="night-stats">
             <div class="night-stat">
                 <span class="night-stat-val" id="night-min">--°</span>
@@ -318,7 +283,6 @@
         </div>
     </div>
 
-    <!-- Demain -->
     <div class="tomorrow-card">
         <div class="tomorrow-left">
             <span class="tomorrow-lbl">Demain</span>
@@ -340,6 +304,7 @@
 <script>
     const LAT = 50.4300, LON = 3.2260;
 
+    /* Estimated attic temperature bonus over outside temp */
     function bonus(h) {
         if (h >= 12 && h <= 16) return 14;
         if (h === 11 || h === 17) return 11;
@@ -362,12 +327,60 @@
 
     function isStorm(code) { return code >= 95; }
 
-    /* Live clock */
+    /* Clock */
     function tick() {
         document.getElementById('clock').textContent =
             new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
     }
     tick(); setInterval(tick, 1000);
+
+    /* Reminder state */
+    let _nextGoodHour = null;
+    let _nextGoodTemp = null;
+    let _reminderTimeout = null;
+    let _currentAtticTemp = null;
+
+    async function setReminder() {
+        if (_nextGoodHour === null) return;
+
+        const btn = document.getElementById('remind-btn');
+
+        if (!('Notification' in window)) {
+            btn.textContent = '⚠ Notifications non supportées — installez l\'app sur l\'écran d\'accueil';
+            btn.classList.add('denied');
+            return;
+        }
+
+        let perm = Notification.permission;
+        if (perm === 'default') perm = await Notification.requestPermission();
+
+        if (perm !== 'granted') {
+            btn.classList.add('denied');
+            btn.innerHTML = '⚠ Permission refusée — activez les notifications dans les réglages';
+            return;
+        }
+
+        /* Calculate delay to target hour */
+        const now    = new Date();
+        const target = new Date();
+        target.setHours(_nextGoodHour, 0, 0, 0);
+        if (target <= now) target.setDate(target.getDate() + 1);
+        const delay = target - now;
+
+        if (_reminderTimeout) clearTimeout(_reminderTimeout);
+
+        _reminderTimeout = setTimeout(() => {
+            new Notification('🪟 Bon moment pour ouvrir !', {
+                body: `Dehors est à ${_nextGoodTemp.toFixed(0)}°C — rafraîchissez votre chambre maintenant.`,
+                icon: '/fenetre-toit/icon.svg',
+                tag:  'fenetre-toit',
+                renotify: true,
+            });
+        }, delay);
+
+        btn.classList.add('set');
+        btn.innerHTML = `✓ Rappel confirmé pour ${_nextGoodHour}h — restez sur cette page`;
+    }
 
     async function load() {
         const btn = document.getElementById('btn');
@@ -393,7 +406,7 @@
             const d = await r.json();
 
             const c  = d.current;
-            const hl = d.hourly;   // 48 values: 0-23 today, 24-47 tomorrow
+            const hl = d.hourly;
             const dl = d.daily;
             const now = new Date();
             const h   = now.getHours();
@@ -403,13 +416,14 @@
             const humid = c.relative_humidity_2m;
             const precip= c.precipitation;
             const tIn   = tOut + bonus(h);
+            _currentAtticTemp = tIn;
 
-            /* ── Storm alert: any storm in next 6h ── */
+            /* Storm in next 6h */
             const stormSoon = Array.from({length:6}, (_,i) => hl.weather_code[h+i] ?? 0).some(isStorm);
-            const stormEl = document.getElementById('storm-alert');
-            stormSoon ? stormEl.classList.add('visible') : stormEl.classList.remove('visible');
+            const stEl = document.getElementById('storm-alert');
+            stormSoon ? stEl.classList.add('visible') : stEl.classList.remove('visible');
 
-            /* ── Main verdict ── */
+            /* Main verdict */
             const rp2h    = [0,1,2].map(i => hl.precipitation_probability[h+i] ?? 0);
             const maxRain = Math.max(...rp2h);
             const isRaining  = precip > 0.1 || c.weather_code >= 51;
@@ -421,7 +435,7 @@
             vEl.className = 'verdict ' + (open ? 'open' : 'close');
             if (open) {
                 ansEl.textContent = '↑ OUVREZ';
-                resEl.textContent = `Dehors (${tOut.toFixed(1)}°C) est ${(tIn-tOut).toFixed(1)}°C plus frais que votre chambre — profitez-en !`;
+                resEl.textContent = `Dehors (${tOut.toFixed(1)}°C) est ${(tIn-tOut).toFixed(1)}°C plus frais — profitez-en !`;
             } else if (stormSoon) {
                 ansEl.textContent = '↓ FERMEZ';
                 resEl.textContent = 'Orage prévu dans les 6h — fenêtre fermée impérativement.';
@@ -433,84 +447,110 @@
                 resEl.textContent = `Pluie probable dans 2h (${maxRain}%) — attendez avant d'ouvrir.`;
             } else if (tooCool) {
                 ansEl.textContent = '↓ FERMEZ';
-                resEl.textContent = `Dehors (${tOut.toFixed(1)}°C) n'est pas assez frais pour rafraîchir votre chambre.`;
+                resEl.textContent = `Dehors (${tOut.toFixed(1)}°C) n'est pas assez frais pour rafraîchir la chambre.`;
             } else {
                 ansEl.textContent = '↓ FERMEZ';
                 resEl.textContent = `Humidité trop élevée (${humid}%) — risque de condensation.`;
             }
 
-            /* ── Stats ── */
-            document.getElementById('s-out').innerHTML   = `${tOut.toFixed(1)}<span class="stat-unit">°C</span>`;
-            document.getElementById('s-feels').textContent = `Ressenti ${feels.toFixed(0)}°C`;
-            document.getElementById('s-in').innerHTML    = `≥${tIn.toFixed(0)}<span class="stat-unit">°C</span>`;
-            document.getElementById('s-humid').innerHTML = `${humid}<span class="stat-unit">%</span>`;
+            /* Stats */
+            document.getElementById('s-out').innerHTML    = `${tOut.toFixed(1)}<span class="stat-unit">°C</span>`;
+            document.getElementById('s-feels').textContent= `Ressenti ${feels.toFixed(0)}°C`;
+            document.getElementById('s-in').innerHTML     = `≥${tIn.toFixed(0)}<span class="stat-unit">°C</span>`;
+            document.getElementById('s-humid').innerHTML  = `${humid}<span class="stat-unit">%</span>`;
             document.getElementById('s-humid-sub').textContent = humid > 80 ? '⚠ Trop humide' : humid > 65 ? 'Correct' : 'Sec';
-            document.getElementById('s-rain').innerHTML  = `${maxRain}<span class="stat-unit">%</span>`;
-            document.getElementById('s-rain-sub').textContent = maxRain > 60 ? '⚠ Attention !' : maxRain > 30 ? 'Possible' : 'Peu probable';
+            document.getElementById('s-rain').innerHTML   = `${maxRain}<span class="stat-unit">%</span>`;
+            document.getElementById('s-rain-sub').textContent  = maxRain > 60 ? '⚠ Attention !' : maxRain > 30 ? 'Possible' : 'Peu probable';
 
-            /* ── Hourly strip: next 6h ── */
+            /* Hourly strip */
             const grid = document.getElementById('hours');
             grid.innerHTML = '';
             for (let i = 0; i < 6; i++) {
-                const idx = h + i;
+                const idx  = h + i;
                 if (idx >= 48) break;
                 const ht   = hl.temperature_2m[idx];
                 const hp   = hl.precipitation_probability[idx] ?? 0;
                 const hc   = hl.weather_code[idx];
                 const good = ht < tIn - 2 && hp < 40 && !isStorm(hc);
-                const label = idx < 24 ? `${idx}h` : `${idx-24}h`;
+                const lbl  = idx < 24 ? `${idx}h` : `${idx-24}h`;
                 const el   = document.createElement('div');
                 el.className = `hour${good ? ' good' : ''}${i === 0 ? ' now' : ''}`;
-                el.innerHTML = `<span class="hour-h">${label}</span>`
+                el.innerHTML = `<span class="hour-h">${lbl}</span>`
                              + `<span class="hour-icon">${wx(hc)}</span>`
                              + `<span class="hour-t">${ht.toFixed(0)}°</span>`;
                 grid.appendChild(el);
             }
 
-            /* ── Cette nuit: 22h → 6h ── */
-            // hourly indices: tonight 22h=22, 23h=23, then 0h=24, 1h=25 ... 6h=30
+            /* Find next good hour for reminder */
+            _nextGoodHour = null;
+            _nextGoodTemp = null;
+            for (let i = 1; i < 24; i++) {
+                const idx = h + i;
+                if (idx >= 48) break;
+                const ht = hl.temperature_2m[idx];
+                const hp = hl.precipitation_probability[idx] ?? 0;
+                const hc = hl.weather_code[idx];
+                if (ht < tIn - 2 && hp < 30 && !isStorm(hc)) {
+                    _nextGoodHour = idx < 24 ? idx : idx - 24;
+                    _nextGoodTemp = ht;
+                    break;
+                }
+            }
+
+            const remindWrap = document.getElementById('remind-wrap');
+            const remindBtn  = document.getElementById('remind-btn');
+            if (_nextGoodHour !== null && !open) {
+                remindWrap.classList.add('visible');
+                /* Only reset button if reminder not already set for this hour */
+                if (!remindBtn.classList.contains('set')) {
+                    document.getElementById('remind-time').textContent = `${_nextGoodHour}h`;
+                    document.getElementById('remind-temp').textContent = `${_nextGoodTemp.toFixed(0)}°C`;
+                }
+            } else {
+                remindWrap.classList.remove('visible');
+            }
+
+            /* Cette nuit: indices 22-30 (22h→6h) */
             const nightIdxs = [22,23,24,25,26,27,28,29,30];
             const nightHours = nightIdxs.map(i => ({
                 temp: hl.temperature_2m[i],
                 rain: hl.precipitation_probability[i] ?? 0,
                 code: hl.weather_code[i] ?? 0,
             }));
+            const nightMin   = Math.min(...nightHours.map(x => x.temp));
+            const nightRain  = Math.max(...nightHours.map(x => x.rain));
+            const nightStorm = nightHours.some(x => isStorm(x.code));
+            const nightCold  = nightMin < 11;
 
-            const nightMinTemp  = Math.min(...nightHours.map(x => x.temp));
-            const nightMaxRain  = Math.max(...nightHours.map(x => x.rain));
-            const nightHasStorm = nightHours.some(x => isStorm(x.code));
-            const nightTooCold  = nightMinTemp < 11;
-
-            const nightCard = document.getElementById('night-card');
+            const nightCard    = document.getElementById('night-card');
             const nightVerdict = document.getElementById('night-verdict');
             const nightDetail  = document.getElementById('night-detail');
+            document.getElementById('night-min').textContent  = `${nightMin.toFixed(0)}°`;
+            document.getElementById('night-rain').textContent = `${nightRain}%`;
 
-            document.getElementById('night-min').textContent  = `${nightMinTemp.toFixed(0)}°`;
-            document.getElementById('night-rain').textContent = `${nightMaxRain}%`;
-
-            if (nightHasStorm) {
+            if (nightStorm) {
                 nightCard.className = 'night-card non';
                 nightVerdict.textContent = 'NON ✗';
                 nightDetail.textContent  = 'Orage prévu cette nuit — fermez impérativement.';
-            } else if (nightMaxRain > 50) {
+            } else if (nightRain > 50) {
                 nightCard.className = 'night-card non';
                 nightVerdict.textContent = 'NON ✗';
-                nightDetail.textContent  = `Pluie probable cette nuit (${nightMaxRain}%) — risque de mouiller.`;
-            } else if (nightTooCold) {
+                nightDetail.textContent  = `Pluie probable cette nuit (${nightRain}%) — risque de mouiller.`;
+            } else if (nightCold) {
                 nightCard.className = 'night-card non';
                 nightVerdict.textContent = 'NON ✗';
-                nightDetail.textContent  = `Température trop basse la nuit (${nightMinTemp.toFixed(0)}°C) — vous allez avoir froid.`;
-            } else if (nightMaxRain > 25) {
+                nightDetail.textContent  = `Trop froid la nuit (${nightMin.toFixed(0)}°C) — vous allez avoir froid.`;
+            } else if (nightRain > 25) {
                 nightCard.className = 'night-card bof';
                 nightVerdict.textContent = 'PEUT-ÊTRE ~';
-                nightDetail.textContent  = `Un peu de pluie possible (${nightMaxRain}%) — risque limité mais surveillez.`;
+                nightDetail.textContent  = `Un peu de pluie possible (${nightRain}%) — surveillez avant de dormir.`;
             } else {
                 nightCard.className = 'night-card oui';
                 nightVerdict.textContent = 'OUI ✓';
-                nightDetail.textContent  = `Nuit claire, min ${nightMinTemp.toFixed(0)}°C — vous pouvez laisser ouvert.`;
+                nightDetail.textContent  = `Nuit dégagée, min ${nightMin.toFixed(0)}°C — laissez ouvert !`;
             }
 
-            /* ── Demain ── */
+            /* Demain */
             const tomMax  = dl.temperature_2m_max[1];
             const tomCode = dl.weather_code[1];
             const tomHot  = tomMax >= 28;
@@ -518,8 +558,8 @@
             document.getElementById('tom-temp').innerHTML    = `${tomMax.toFixed(0)}<span class="stat-unit">°C</span>`;
             document.getElementById('tom-temp').style.color  = tomHot ? 'var(--temp-hot)' : 'var(--temp-cool)';
             document.getElementById('tom-desc').textContent  = tomHot
-                ? `⚠ Journée chaude — prévoyez d'aérer tôt le matin`
-                : `Journée correcte — chambre moins difficile`;
+                ? '⚠ Journée chaude — aérez tôt le matin'
+                : 'Journée correcte — chambre plus facile';
 
         } catch(e) {
             vEl.className = 'verdict close';
@@ -535,6 +575,11 @@
 
     load();
     setInterval(load, 15 * 60 * 1000);
+
+    /* PWA service worker */
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/fenetre-toit/sw.js').catch(() => {});
+    }
 </script>
 </body>
 </html>
