@@ -29,72 +29,39 @@
         }
         @media (prefers-color-scheme: light) {
             :root {
-                --bg:           #EFF3FA;
-                --surface:      #FFFFFF;
-                --card:         #E4EAF5;
-                --border:       #CDD6E8;
-                --text:         #1A2440;
-                --muted:        #7888A8;
-                --accent-open:  #0CA87A;
-                --accent-close: #D94F38;
-                --accent-warn:  #C47D00;
-                --glow-open:    rgba(12,168,122,.10);
-                --glow-close:   rgba(217,79,56,.10);
-                --glow-warn:    rgba(196,125,0,.10);
-                --temp-cool:    #1D6FCC;
-                --temp-hot:     #C05A10;
+                --bg:           #EFF3FA; --surface:      #FFFFFF; --card:         #E4EAF5;
+                --border:       #CDD6E8; --text:         #1A2440; --muted:        #7888A8;
+                --accent-open:  #0CA87A; --accent-close: #D94F38; --accent-warn:  #C47D00;
+                --glow-open:    rgba(12,168,122,.10); --glow-close:   rgba(217,79,56,.10);
+                --glow-warn:    rgba(196,125,0,.10);  --temp-cool:    #1D6FCC; --temp-hot: #C05A10;
             }
         }
         :root[data-theme="light"] {
-            --bg:           #EFF3FA;
-            --surface:      #FFFFFF;
-            --card:         #E4EAF5;
-            --border:       #CDD6E8;
-            --text:         #1A2440;
-            --muted:        #7888A8;
-            --accent-open:  #0CA87A;
-            --accent-close: #D94F38;
-            --accent-warn:  #C47D00;
-            --glow-open:    rgba(12,168,122,.10);
-            --glow-close:   rgba(217,79,56,.10);
-            --glow-warn:    rgba(196,125,0,.10);
-            --temp-cool:    #1D6FCC;
-            --temp-hot:     #C05A10;
+            --bg:           #EFF3FA; --surface:      #FFFFFF; --card:         #E4EAF5;
+            --border:       #CDD6E8; --text:         #1A2440; --muted:        #7888A8;
+            --accent-open:  #0CA87A; --accent-close: #D94F38; --accent-warn:  #C47D00;
+            --glow-open:    rgba(12,168,122,.10); --glow-close:   rgba(217,79,56,.10);
+            --glow-warn:    rgba(196,125,0,.10);  --temp-cool:    #1D6FCC; --temp-hot: #C05A10;
         }
         :root[data-theme="dark"] {
-            --bg:           #0C0F18;
-            --surface:      #141928;
-            --card:         #1C2438;
-            --border:       #252D40;
-            --text:         #C8D4E8;
-            --muted:        #546280;
-            --accent-open:  #1ECFA0;
-            --accent-close: #FF6B55;
-            --accent-warn:  #F5A623;
-            --glow-open:    rgba(30,207,160,.15);
-            --glow-close:   rgba(255,107,85,.15);
-            --glow-warn:    rgba(245,166,35,.15);
-            --temp-cool:    #5EAEFF;
-            --temp-hot:     #FF8C42;
+            --bg:           #0C0F18; --surface:      #141928; --card:         #1C2438;
+            --border:       #252D40; --text:         #C8D4E8; --muted:        #546280;
+            --accent-open:  #1ECFA0; --accent-close: #FF6B55; --accent-warn:  #F5A623;
+            --glow-open:    rgba(30,207,160,.15); --glow-close:   rgba(255,107,85,.15);
+            --glow-warn:    rgba(245,166,35,.15); --temp-cool:    #5EAEFF; --temp-hot: #FF8C42;
         }
 
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+        *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
         body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            align-items: flex-start;
-            justify-content: center;
-            padding: 20px 16px 40px;
+            background:var(--bg); color:var(--text);
+            font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+            min-height:100vh; display:flex; align-items:flex-start; justify-content:center;
+            padding:20px 16px 48px;
         }
-
         .app { width:100%; max-width:360px; display:flex; flex-direction:column; gap:10px; }
 
         /* Top bar */
-        .topbar { display:flex; align-items:center; justify-content:space-between; padding:0 2px; }
+        .topbar   { display:flex; align-items:center; justify-content:space-between; padding:0 2px; }
         .location { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); }
         .clock    { font-size:.7rem; color:var(--muted); font-variant-numeric:tabular-nums; }
 
@@ -106,111 +73,117 @@
             animation:pulse 2s ease-in-out infinite;
         }
         .storm-alert.visible { display:block; }
-        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.65} }
+        @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.6} }
 
-        /* Main verdict */
+        /* Verdict */
         .verdict {
-            background:var(--surface); border:1.5px solid var(--border);
-            border-radius:18px; padding:26px 24px 22px;
-            transition:background .35s, border-color .35s;
+            background:var(--surface); border:1.5px solid var(--border); border-radius:18px;
+            padding:24px 22px 20px; transition:background .35s,border-color .35s;
         }
         .verdict.open  { background:var(--glow-open);  border-color:var(--accent-open); }
         .verdict.close { background:var(--glow-close); border-color:var(--accent-close); }
-        .verdict-eyebrow { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.11em; color:var(--muted); margin-bottom:10px; }
-        .verdict-answer  { font-size:2.6rem; font-weight:800; letter-spacing:-.03em; line-height:1; color:var(--muted); transition:color .35s; margin-bottom:10px; }
+        .verdict.warn  { background:var(--glow-warn);  border-color:var(--accent-warn); }
+
+        .verdict-eyebrow { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.11em; color:var(--muted); margin-bottom:8px; }
+        .verdict-answer  { font-size:2.5rem; font-weight:800; letter-spacing:-.03em; line-height:1; color:var(--muted); transition:color .35s; margin-bottom:8px; }
         .verdict.open  .verdict-answer { color:var(--accent-open); }
         .verdict.close .verdict-answer { color:var(--accent-close); }
+        .verdict.warn  .verdict-answer { color:var(--accent-warn); }
         .verdict-reason { font-size:.84rem; line-height:1.55; color:var(--text); opacity:.85; }
+        .verdict-until  {
+            margin-top:10px; padding-top:10px; border-top:1px solid var(--border);
+            font-size:.75rem; color:var(--muted); display:none;
+        }
+        .verdict-until.visible { display:block; }
+        .verdict-until strong  { color:var(--accent-warn); font-weight:700; }
 
         /* Stats */
-        .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-        .stat  { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px 16px; }
+        .stats       { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+        .stat        { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px 16px; }
         .stat-label  { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); margin-bottom:6px; }
         .stat-number { font-size:1.65rem; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
         .stat-unit   { font-size:.85rem; font-weight:400; color:var(--muted); margin-left:1px; }
         .stat-sub    { font-size:.68rem; color:var(--muted); margin-top:4px; }
 
-        /* Hourly strip */
+        /* Hourly */
         .hours-wrap  { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px 14px 12px; }
-        .section-label { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); margin-bottom:10px; }
+        .section-lbl { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); margin-bottom:10px; }
         .hours-grid  { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
         .hour        { display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 4px; border-radius:8px; background:var(--card); }
         .hour.good   { background:var(--glow-open); outline:1px solid var(--accent-open); }
         .hour.now    { outline:2px solid var(--text); }
+        .hour.hot    { background:var(--glow-close); outline:1px solid var(--accent-close); }
         .hour-h      { font-size:.58rem; color:var(--muted); font-variant-numeric:tabular-nums; }
         .hour-icon   { font-size:.9rem; line-height:1; }
         .hour-t      { font-size:.68rem; font-weight:700; font-variant-numeric:tabular-nums; }
         .hour.good .hour-t { color:var(--accent-open); }
+        .hour.hot  .hour-t { color:var(--accent-close); }
+
+        /* Rideau card */
+        .rideau-card {
+            background:var(--surface); border:1.5px solid var(--border); border-radius:16px;
+            padding:18px 20px; transition:background .35s,border-color .35s;
+        }
+        .rideau-card.close-it { background:var(--glow-close); border-color:var(--accent-close); }
+        .rideau-card.open-it  { background:var(--glow-open);  border-color:var(--accent-open); }
+
+        .rideau-top     { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+        .rideau-eyebrow { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.11em; color:var(--muted); }
+        .rideau-answer  { font-size:1.4rem; font-weight:800; letter-spacing:-.02em; color:var(--muted); }
+        .rideau-card.close-it .rideau-answer { color:var(--accent-close); }
+        .rideau-card.open-it  .rideau-answer { color:var(--accent-open); }
+        .rideau-reason  { font-size:.78rem; line-height:1.5; color:var(--text); opacity:.8; }
 
         /* Rappel */
         .remind-wrap { display:none; }
         .remind-wrap.visible { display:block; }
-
         .remind-btn {
-            width:100%; padding:14px 18px;
-            background:var(--surface); border:1.5px solid var(--border);
-            border-radius:14px; color:var(--text);
-            font-size:.88rem; font-weight:600; font-family:inherit;
-            cursor:pointer; transition:border-color .2s, color .2s, background .2s;
+            width:100%; padding:14px 18px; background:var(--surface); border:1.5px solid var(--border);
+            border-radius:14px; color:var(--text); font-size:.86rem; font-weight:600;
+            font-family:inherit; cursor:pointer; transition:border-color .2s,color .2s,background .2s;
             display:flex; align-items:center; justify-content:center; gap:8px;
         }
-        .remind-btn:hover { border-color:var(--accent-open); color:var(--accent-open); }
-        .remind-btn.set   { border-color:var(--accent-open); color:var(--accent-open); background:var(--glow-open); }
-        .remind-btn.denied { border-color:var(--accent-close); color:var(--accent-close); cursor:default; }
+        .remind-btn:hover   { border-color:var(--accent-open); color:var(--accent-open); }
+        .remind-btn.set     { border-color:var(--accent-open); color:var(--accent-open); background:var(--glow-open); }
+        .remind-btn.denied  { border-color:var(--accent-close); color:var(--accent-close); cursor:default; }
 
         /* Cette nuit */
-        .night-card {
-            background:var(--surface); border:1.5px solid var(--border);
-            border-radius:16px; padding:18px 20px;
-            transition:background .35s, border-color .35s;
-        }
+        .night-card { background:var(--surface); border:1.5px solid var(--border); border-radius:16px; padding:18px 20px; transition:background .35s,border-color .35s; }
         .night-card.oui { background:var(--glow-open);  border-color:var(--accent-open); }
         .night-card.non { background:var(--glow-close); border-color:var(--accent-close); }
         .night-card.bof { background:var(--glow-warn);  border-color:var(--accent-warn); }
-        .night-top      { display:flex; align-items:baseline; gap:10px; margin-bottom:6px; }
-        .night-label    { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); }
-        .night-verdict  { font-size:1.5rem; font-weight:800; letter-spacing:-.02em; }
+        .night-lbl      { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); margin-bottom:6px; }
+        .night-verdict  { font-size:1.5rem; font-weight:800; letter-spacing:-.02em; margin-bottom:5px; }
         .night-card.oui .night-verdict { color:var(--accent-open); }
         .night-card.non .night-verdict { color:var(--accent-close); }
         .night-card.bof .night-verdict { color:var(--accent-warn); }
-        .night-detail   { font-size:.8rem; color:var(--text); opacity:.8; line-height:1.5; }
+        .night-detail   { font-size:.78rem; color:var(--text); opacity:.8; line-height:1.5; }
         .night-stats    { display:flex; gap:16px; margin-top:10px; }
         .night-stat     { display:flex; flex-direction:column; gap:2px; }
-        .night-stat-val { font-size:1.1rem; font-weight:700; font-variant-numeric:tabular-nums; }
+        .night-stat-val { font-size:1.05rem; font-weight:700; font-variant-numeric:tabular-nums; }
         .night-stat-lbl { font-size:.6rem; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; }
 
         /* Demain */
-        .tomorrow-card {
-            background:var(--surface); border:1px solid var(--border);
-            border-radius:14px; padding:14px 18px;
-            display:flex; align-items:center; justify-content:space-between;
-        }
-        .tomorrow-left  { display:flex; flex-direction:column; gap:3px; }
-        .tomorrow-lbl   { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); }
-        .tomorrow-desc  { font-size:.8rem; color:var(--text); opacity:.8; }
-        .tomorrow-right { display:flex; align-items:baseline; gap:4px; }
-        .tomorrow-temp  { font-size:1.9rem; font-weight:700; font-variant-numeric:tabular-nums; }
-        .tomorrow-icon  { font-size:1.4rem; }
+        .tomorrow-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; }
+        .tomorrow-left { display:flex; flex-direction:column; gap:3px; }
+        .tomorrow-lbl  { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); }
+        .tomorrow-desc { font-size:.78rem; color:var(--text); opacity:.8; }
+        .tomorrow-right{ display:flex; align-items:baseline; gap:4px; }
+        .tomorrow-temp { font-size:1.9rem; font-weight:700; font-variant-numeric:tabular-nums; }
+        .tomorrow-icon { font-size:1.4rem; }
 
         /* Refresh */
-        .refresh {
-            display:flex; align-items:center; justify-content:center; gap:8px;
-            width:100%; padding:13px; background:var(--surface);
-            border:1px solid var(--border); border-radius:12px;
-            color:var(--text); font-size:.84rem; font-weight:500;
-            font-family:inherit; cursor:pointer; transition:background .18s;
-        }
+        .refresh { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:13px; background:var(--surface); border:1px solid var(--border); border-radius:12px; color:var(--text); font-size:.84rem; font-weight:500; font-family:inherit; cursor:pointer; transition:background .18s; }
         .refresh:hover  { background:var(--card); }
         .refresh:active { transform:scale(.98); }
         .refresh .spin  { display:inline-block; }
         .refresh.loading .spin { animation:spin .8s linear infinite; }
-        @keyframes spin { to { transform:rotate(360deg); } }
-
+        @keyframes spin { to{transform:rotate(360deg)} }
         .error { font-size:.78rem; color:var(--accent-close); text-align:center; padding:4px; }
 
         @media (prefers-reduced-motion:reduce) {
-            .storm-alert, .refresh.loading .spin { animation:none; }
-            .verdict, .verdict-answer, .night-card { transition:none; }
+            .storm-alert,.refresh.loading .spin{animation:none;}
+            .verdict,.verdict-answer,.night-card,.rideau-card{transition:none;}
         }
     </style>
 </head>
@@ -222,14 +195,17 @@
         <span class="clock" id="clock"></span>
     </div>
 
-    <div class="storm-alert" id="storm-alert">⛈ ORAGE PRÉVU — FERMEZ LA FENÊTRE !</div>
+    <div class="storm-alert" id="storm-alert">⛈ ORAGE PRÉVU — FERMEZ FENÊTRE ET RIDEAU !</div>
 
+    <!-- Fenêtre -->
     <div class="verdict" id="verdict">
-        <div class="verdict-eyebrow">Ma fenêtre de toit</div>
+        <div class="verdict-eyebrow">🪟 Fenêtre de toit</div>
         <div class="verdict-answer" id="v-answer">···</div>
-        <div class="verdict-reason" id="v-reason">Chargement de la météo…</div>
+        <div class="verdict-reason" id="v-reason">Chargement…</div>
+        <div class="verdict-until" id="v-until"></div>
     </div>
 
+    <!-- Stats -->
     <div class="stats">
         <div class="stat">
             <div class="stat-label">Dehors</div>
@@ -253,22 +229,31 @@
         </div>
     </div>
 
+    <!-- Hourly -->
     <div class="hours-wrap">
-        <div class="section-label">Prochaines heures</div>
+        <div class="section-lbl">Prochaines heures</div>
         <div class="hours-grid" id="hours"></div>
     </div>
 
-    <!-- Rappel -->
+    <!-- Rideau -->
+    <div class="rideau-card" id="rideau-card">
+        <div class="rideau-top">
+            <span class="rideau-eyebrow">🪟 Rideau / volet</span>
+            <span class="rideau-answer" id="r-answer">···</span>
+        </div>
+        <div class="rideau-reason" id="r-reason">Chargement…</div>
+    </div>
+
+    <!-- Rappel ouverture -->
     <div class="remind-wrap" id="remind-wrap">
-        <button class="remind-btn" id="remind-btn" onclick="setReminder()">
+        <button class="remind-btn" id="remind-btn" onclick="setOpenReminder()">
             ⏰ Me rappeler à <span id="remind-time">--</span> — <span id="remind-temp">--</span> dehors
         </button>
     </div>
 
+    <!-- Cette nuit -->
     <div class="night-card" id="night-card">
-        <div class="night-top">
-            <span class="night-label">Laisser ouvert cette nuit ?</span>
-        </div>
+        <div class="night-lbl">Laisser ouvert cette nuit ?</div>
         <div class="night-verdict" id="night-verdict">···</div>
         <div class="night-detail"  id="night-detail">Chargement…</div>
         <div class="night-stats">
@@ -283,28 +268,28 @@
         </div>
     </div>
 
+    <!-- Demain -->
     <div class="tomorrow-card">
         <div class="tomorrow-left">
             <span class="tomorrow-lbl">Demain</span>
             <span class="tomorrow-desc" id="tom-desc">--</span>
         </div>
         <div class="tomorrow-right">
-            <span class="tomorrow-icon" id="tom-icon">--</span>
-            <span class="tomorrow-temp" id="tom-temp" style="color:var(--temp-hot)">--<span class="stat-unit">°C</span></span>
+            <span class="tomorrow-icon" id="tom-icon"></span>
+            <span class="tomorrow-temp" id="tom-temp">--<span class="stat-unit">°C</span></span>
         </div>
     </div>
 
     <button class="refresh" id="btn" onclick="load()">
         <span class="spin">↺</span> Actualiser
     </button>
-
     <div class="error" id="err" style="display:none"></div>
 
 </div>
 <script>
     const LAT = 50.4300, LON = 3.2260;
 
-    /* Estimated attic temperature bonus over outside temp */
+    /* Estimated bonus of attic vs. outside temp by hour */
     function bonus(h) {
         if (h >= 12 && h <= 16) return 14;
         if (h === 11 || h === 17) return 11;
@@ -327,60 +312,106 @@
 
     function isStorm(code) { return code >= 95; }
 
+    /* Rideau logic: close during sun hours, open at night */
+    function rideauAdvice(h, wCode, tOut) {
+        const isSunHours = h >= 9 && h <= 19;
+        if (!isSunHours) {
+            return {
+                close: false,
+                label: 'OUVREZ ↑',
+                reason: 'Pas de soleil — ouvrez le rideau pour laisser l\'air circuler librement.',
+            };
+        }
+        if (wCode <= 1) {
+            return {
+                close: true,
+                label: 'FERMEZ ↓',
+                reason: 'Soleil direct sur le velux — rideau fermé peut faire gagner 5 à 8°C dans la pièce.',
+            };
+        }
+        if (wCode <= 3) {
+            return {
+                close: true,
+                label: 'FERMEZ ↓',
+                reason: 'Quelques nuages mais rayonnement actif — rideau fermé réduit l\'échauffement.',
+            };
+        }
+        return {
+            close: true,
+            label: 'FERMEZ ↓',
+            reason: 'Même nuageux, le rayonnement passe — rideau fermé garde la pièce plus fraîche.',
+        };
+    }
+
+    /* Notification helpers */
+    let _openRemindTimeout  = null;
+    let _closeRemindTimeout = null;
+    let _nextGoodHour = null, _nextGoodTemp = null;
+    let _closeHour    = null;
+
+    async function requestNotifPerm() {
+        if (!('Notification' in window)) return false;
+        if (Notification.permission === 'granted') return true;
+        return (await Notification.requestPermission()) === 'granted';
+    }
+
+    function scheduleClose(h, tIn, hl) {
+        /* Find when outside will stop being cooler than room */
+        for (let i = 1; i <= 18; i++) {
+            const idx = h + i;
+            if (idx >= 48) break;
+            if (hl.temperature_2m[idx] >= tIn - 1) {
+                _closeHour = idx < 24 ? idx : idx - 24;
+                if (Notification.permission !== 'granted') return;
+                const now = new Date(), target = new Date();
+                target.setHours(_closeHour, 0, 0, 0);
+                if (target <= now) target.setDate(target.getDate() + 1);
+                if (_closeRemindTimeout) clearTimeout(_closeRemindTimeout);
+                _closeRemindTimeout = setTimeout(() => {
+                    new Notification('🌡 Fermez la fenêtre !', {
+                        body: 'Dehors se réchauffe — ça ne rafraîchit plus. Fermez la fenêtre et le rideau.',
+                        icon: '/fenetre-toit/icon.svg',
+                        tag:  'fenetre-close',
+                        renotify: true,
+                    });
+                }, target - now);
+                return;
+            }
+        }
+        _closeHour = null;
+    }
+
+    async function setOpenReminder() {
+        if (_nextGoodHour === null) return;
+        const btn = document.getElementById('remind-btn');
+        const granted = await requestNotifPerm();
+        if (!granted) {
+            btn.classList.add('denied');
+            btn.textContent = '⚠ Permission refusée — activez les notifications dans les réglages';
+            return;
+        }
+        const now = new Date(), target = new Date();
+        target.setHours(_nextGoodHour, 0, 0, 0);
+        if (target <= now) target.setDate(target.getDate() + 1);
+        if (_openRemindTimeout) clearTimeout(_openRemindTimeout);
+        _openRemindTimeout = setTimeout(() => {
+            new Notification('🪟 Bon moment pour ouvrir !', {
+                body: `Dehors est à ${_nextGoodTemp.toFixed(0)}°C — ouvrez la fenêtre pour rafraîchir la chambre.`,
+                icon: '/fenetre-toit/icon.svg',
+                tag:  'fenetre-open',
+                renotify: true,
+            });
+        }, target - now);
+        btn.classList.add('set');
+        btn.innerHTML = `✓ Rappel confirmé pour ${_nextGoodHour}h — gardez la page ouverte`;
+    }
+
     /* Clock */
     function tick() {
         document.getElementById('clock').textContent =
-            new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+            new Date().toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit'});
     }
     tick(); setInterval(tick, 1000);
-
-    /* Reminder state */
-    let _nextGoodHour = null;
-    let _nextGoodTemp = null;
-    let _reminderTimeout = null;
-    let _currentAtticTemp = null;
-
-    async function setReminder() {
-        if (_nextGoodHour === null) return;
-
-        const btn = document.getElementById('remind-btn');
-
-        if (!('Notification' in window)) {
-            btn.textContent = '⚠ Notifications non supportées — installez l\'app sur l\'écran d\'accueil';
-            btn.classList.add('denied');
-            return;
-        }
-
-        let perm = Notification.permission;
-        if (perm === 'default') perm = await Notification.requestPermission();
-
-        if (perm !== 'granted') {
-            btn.classList.add('denied');
-            btn.innerHTML = '⚠ Permission refusée — activez les notifications dans les réglages';
-            return;
-        }
-
-        /* Calculate delay to target hour */
-        const now    = new Date();
-        const target = new Date();
-        target.setHours(_nextGoodHour, 0, 0, 0);
-        if (target <= now) target.setDate(target.getDate() + 1);
-        const delay = target - now;
-
-        if (_reminderTimeout) clearTimeout(_reminderTimeout);
-
-        _reminderTimeout = setTimeout(() => {
-            new Notification('🪟 Bon moment pour ouvrir !', {
-                body: `Dehors est à ${_nextGoodTemp.toFixed(0)}°C — rafraîchissez votre chambre maintenant.`,
-                icon: '/fenetre-toit/icon.svg',
-                tag:  'fenetre-toit',
-                renotify: true,
-            });
-        }, delay);
-
-        btn.classList.add('set');
-        btn.innerHTML = `✓ Rappel confirmé pour ${_nextGoodHour}h — restez sur cette page`;
-    }
 
     async function load() {
         const btn = document.getElementById('btn');
@@ -415,42 +446,61 @@
             const feels = c.apparent_temperature;
             const humid = c.relative_humidity_2m;
             const precip= c.precipitation;
+            const wCode = c.weather_code;
             const tIn   = tOut + bonus(h);
-            _currentAtticTemp = tIn;
+            const diff  = tIn - tOut;
 
             /* Storm in next 6h */
-            const stormSoon = Array.from({length:6}, (_,i) => hl.weather_code[h+i] ?? 0).some(isStorm);
-            const stEl = document.getElementById('storm-alert');
-            stormSoon ? stEl.classList.add('visible') : stEl.classList.remove('visible');
+            const stormSoon = Array.from({length:6},(_,i)=>hl.weather_code[h+i]??0).some(isStorm);
+            document.getElementById('storm-alert').classList.toggle('visible', stormSoon);
 
             /* Main verdict */
-            const rp2h    = [0,1,2].map(i => hl.precipitation_probability[h+i] ?? 0);
+            const rp2h    = [0,1,2].map(i=>hl.precipitation_probability[h+i]??0);
             const maxRain = Math.max(...rp2h);
-            const isRaining  = precip > 0.1 || c.weather_code >= 51;
+            const isRaining  = precip > 0.1 || wCode >= 51;
             const rainComing = maxRain > 40;
-            const tooCool    = tOut >= tIn - 2;
+            const tooCool    = diff < 2;    /* not cooling anymore */
+            const isHeating  = tOut > tIn;  /* outside is WARMER than room */
             const tooDamp    = humid > 82;
             const open = !isRaining && !rainComing && !tooCool && !tooDamp && !stormSoon;
 
-            vEl.className = 'verdict ' + (open ? 'open' : 'close');
+            vEl.className = 'verdict ' + (open ? 'open' : (isHeating ? 'warn' : 'close'));
+
             if (open) {
                 ansEl.textContent = '↑ OUVREZ';
-                resEl.textContent = `Dehors (${tOut.toFixed(1)}°C) est ${(tIn-tOut).toFixed(1)}°C plus frais — profitez-en !`;
+                resEl.textContent = `Dehors est ${diff.toFixed(1)}°C plus frais que votre chambre — profitez-en !`;
             } else if (stormSoon) {
                 ansEl.textContent = '↓ FERMEZ';
-                resEl.textContent = 'Orage prévu dans les 6h — fenêtre fermée impérativement.';
+                resEl.textContent = 'Orage prévu dans les 6h — fermez impérativement.';
+            } else if (isHeating) {
+                ansEl.textContent = '↓ FERMEZ';
+                resEl.textContent = `Dehors (${tOut.toFixed(1)}°C) est plus chaud que votre chambre — ouvrir chaufferait la pièce.`;
             } else if (isRaining) {
                 ansEl.textContent = '↓ FERMEZ';
                 resEl.textContent = 'Il pleut en ce moment — gardez la fenêtre fermée.';
             } else if (rainComing) {
                 ansEl.textContent = '↓ FERMEZ';
-                resEl.textContent = `Pluie probable dans 2h (${maxRain}%) — attendez avant d'ouvrir.`;
+                resEl.textContent = `Pluie probable dans 2h (${maxRain}%) — attendez.`;
             } else if (tooCool) {
                 ansEl.textContent = '↓ FERMEZ';
-                resEl.textContent = `Dehors (${tOut.toFixed(1)}°C) n'est pas assez frais pour rafraîchir la chambre.`;
+                resEl.textContent = `Dehors (${tOut.toFixed(1)}°C) n'est plus assez frais — ça ne rafraîchit plus.`;
             } else {
                 ansEl.textContent = '↓ FERMEZ';
                 resEl.textContent = `Humidité trop élevée (${humid}%) — risque de condensation.`;
+            }
+
+            /* "Encore combien de temps" — shown when open */
+            const untilEl = document.getElementById('v-until');
+            if (open) {
+                scheduleClose(h, tIn, hl);
+                if (_closeHour !== null) {
+                    untilEl.innerHTML = `Efficace encore jusqu'à <strong>${_closeHour}h</strong> environ — fermez avant que ça rechauffe.`;
+                    untilEl.classList.add('visible');
+                } else {
+                    untilEl.classList.remove('visible');
+                }
+            } else {
+                untilEl.classList.remove('visible');
             }
 
             /* Stats */
@@ -471,19 +521,26 @@
                 const ht   = hl.temperature_2m[idx];
                 const hp   = hl.precipitation_probability[idx] ?? 0;
                 const hc   = hl.weather_code[idx];
-                const good = ht < tIn - 2 && hp < 40 && !isStorm(hc);
-                const lbl  = idx < 24 ? `${idx}h` : `${idx-24}h`;
-                const el   = document.createElement('div');
-                el.className = `hour${good ? ' good' : ''}${i === 0 ? ' now' : ''}`;
+                const isGood = ht < tIn - 2 && hp < 40 && !isStorm(hc);
+                const isHot  = ht >= tIn;
+                const lbl    = idx < 24 ? `${idx}h` : `${idx-24}h`;
+                const el     = document.createElement('div');
+                el.className = `hour${isGood?' good':isHot?' hot':''}${i===0?' now':''}`;
                 el.innerHTML = `<span class="hour-h">${lbl}</span>`
                              + `<span class="hour-icon">${wx(hc)}</span>`
                              + `<span class="hour-t">${ht.toFixed(0)}°</span>`;
                 grid.appendChild(el);
             }
 
-            /* Find next good hour for reminder */
-            _nextGoodHour = null;
-            _nextGoodTemp = null;
+            /* Rideau */
+            const ra = rideauAdvice(h, wCode, tOut);
+            const rc = document.getElementById('rideau-card');
+            rc.className = 'rideau-card ' + (ra.close ? 'close-it' : 'open-it');
+            document.getElementById('r-answer').textContent = ra.label;
+            document.getElementById('r-reason').textContent = ra.reason;
+
+            /* Rappel ouverture */
+            _nextGoodHour = null; _nextGoodTemp = null;
             for (let i = 1; i < 24; i++) {
                 const idx = h + i;
                 if (idx >= 48) break;
@@ -496,12 +553,10 @@
                     break;
                 }
             }
-
             const remindWrap = document.getElementById('remind-wrap');
             const remindBtn  = document.getElementById('remind-btn');
             if (_nextGoodHour !== null && !open) {
                 remindWrap.classList.add('visible');
-                /* Only reset button if reminder not already set for this hour */
                 if (!remindBtn.classList.contains('set')) {
                     document.getElementById('remind-time').textContent = `${_nextGoodHour}h`;
                     document.getElementById('remind-temp').textContent = `${_nextGoodTemp.toFixed(0)}°C`;
@@ -510,61 +565,42 @@
                 remindWrap.classList.remove('visible');
             }
 
-            /* Cette nuit: indices 22-30 (22h→6h) */
-            const nightIdxs = [22,23,24,25,26,27,28,29,30];
-            const nightHours = nightIdxs.map(i => ({
+            /* Cette nuit 22h→6h */
+            const nightHours = [22,23,24,25,26,27,28,29,30].map(i => ({
                 temp: hl.temperature_2m[i],
                 rain: hl.precipitation_probability[i] ?? 0,
                 code: hl.weather_code[i] ?? 0,
             }));
-            const nightMin   = Math.min(...nightHours.map(x => x.temp));
-            const nightRain  = Math.max(...nightHours.map(x => x.rain));
-            const nightStorm = nightHours.some(x => isStorm(x.code));
+            const nightMin   = Math.min(...nightHours.map(x=>x.temp));
+            const nightRain  = Math.max(...nightHours.map(x=>x.rain));
+            const nightStorm = nightHours.some(x=>isStorm(x.code));
             const nightCold  = nightMin < 11;
 
-            const nightCard    = document.getElementById('night-card');
-            const nightVerdict = document.getElementById('night-verdict');
-            const nightDetail  = document.getElementById('night-detail');
+            const nc = document.getElementById('night-card');
+            const nv = document.getElementById('night-verdict');
+            const nd = document.getElementById('night-detail');
             document.getElementById('night-min').textContent  = `${nightMin.toFixed(0)}°`;
             document.getElementById('night-rain').textContent = `${nightRain}%`;
 
-            if (nightStorm) {
-                nightCard.className = 'night-card non';
-                nightVerdict.textContent = 'NON ✗';
-                nightDetail.textContent  = 'Orage prévu cette nuit — fermez impérativement.';
-            } else if (nightRain > 50) {
-                nightCard.className = 'night-card non';
-                nightVerdict.textContent = 'NON ✗';
-                nightDetail.textContent  = `Pluie probable cette nuit (${nightRain}%) — risque de mouiller.`;
-            } else if (nightCold) {
-                nightCard.className = 'night-card non';
-                nightVerdict.textContent = 'NON ✗';
-                nightDetail.textContent  = `Trop froid la nuit (${nightMin.toFixed(0)}°C) — vous allez avoir froid.`;
-            } else if (nightRain > 25) {
-                nightCard.className = 'night-card bof';
-                nightVerdict.textContent = 'PEUT-ÊTRE ~';
-                nightDetail.textContent  = `Un peu de pluie possible (${nightRain}%) — surveillez avant de dormir.`;
-            } else {
-                nightCard.className = 'night-card oui';
-                nightVerdict.textContent = 'OUI ✓';
-                nightDetail.textContent  = `Nuit dégagée, min ${nightMin.toFixed(0)}°C — laissez ouvert !`;
-            }
+            if (nightStorm)       { nc.className='night-card non'; nv.textContent='NON ✗';       nd.textContent='Orage prévu cette nuit — fermez tout.'; }
+            else if (nightRain>50){ nc.className='night-card non'; nv.textContent='NON ✗';       nd.textContent=`Pluie probable cette nuit (${nightRain}%) — risque de mouiller.`; }
+            else if (nightCold)   { nc.className='night-card non'; nv.textContent='NON ✗';       nd.textContent=`Trop froid la nuit (${nightMin.toFixed(0)}°C) — vous allez avoir froid.`; }
+            else if (nightRain>25){ nc.className='night-card bof'; nv.textContent='PEUT-ÊTRE ~'; nd.textContent=`Un peu de pluie possible (${nightRain}%) — surveillez avant de dormir.`; }
+            else                  { nc.className='night-card oui'; nv.textContent='OUI ✓';       nd.textContent=`Nuit dégagée, min ${nightMin.toFixed(0)}°C — laissez ouvert !`; }
 
             /* Demain */
             const tomMax  = dl.temperature_2m_max[1];
             const tomCode = dl.weather_code[1];
             const tomHot  = tomMax >= 28;
-            document.getElementById('tom-icon').textContent  = wx(tomCode);
-            document.getElementById('tom-temp').innerHTML    = `${tomMax.toFixed(0)}<span class="stat-unit">°C</span>`;
-            document.getElementById('tom-temp').style.color  = tomHot ? 'var(--temp-hot)' : 'var(--temp-cool)';
-            document.getElementById('tom-desc').textContent  = tomHot
-                ? '⚠ Journée chaude — aérez tôt le matin'
-                : 'Journée correcte — chambre plus facile';
+            document.getElementById('tom-icon').textContent = wx(tomCode);
+            document.getElementById('tom-temp').innerHTML   = `${tomMax.toFixed(0)}<span class="stat-unit">°C</span>`;
+            document.getElementById('tom-temp').style.color = tomHot ? 'var(--temp-hot)' : 'var(--temp-cool)';
+            document.getElementById('tom-desc').textContent = tomHot ? '⚠ Journée chaude — aérez tôt le matin' : 'Journée correcte — chambre plus facile';
 
         } catch(e) {
-            vEl.className = 'verdict close';
-            ansEl.textContent = '⚠';
-            resEl.textContent = 'Impossible de charger la météo.';
+            document.getElementById('verdict').className = 'verdict close';
+            document.getElementById('v-answer').textContent = '⚠';
+            document.getElementById('v-reason').textContent = 'Impossible de charger la météo.';
             document.getElementById('err').textContent = 'Vérifiez votre connexion et réessayez.';
             document.getElementById('err').style.display = 'block';
             console.error(e);
@@ -576,9 +612,8 @@
     load();
     setInterval(load, 15 * 60 * 1000);
 
-    /* PWA service worker */
     if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/fenetre-toit/sw.js').catch(() => {});
+        navigator.serviceWorker.register('/fenetre-toit/sw.js').catch(()=>{});
     }
 </script>
 </body>
