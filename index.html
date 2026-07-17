@@ -179,6 +179,28 @@
         .refresh .spin  { display:inline-block; }
         .refresh.loading .spin { animation:spin .8s linear infinite; }
         @keyframes spin { to{transform:rotate(360deg)} }
+        /* Room temp input */
+        .room-input-wrap {
+            background:var(--surface); border:1px solid var(--accent-warn);
+            border-radius:12px; padding:12px 16px;
+            display:flex; align-items:center; gap:8px;
+        }
+        .room-input-lbl   { font-size:.8rem; color:var(--text); white-space:nowrap; flex:1; }
+        .room-input-field {
+            width:64px; padding:6px 8px; background:var(--card);
+            border:1px solid var(--border); border-radius:8px;
+            color:var(--text); font-size:.95rem; font-family:inherit;
+            font-variant-numeric:tabular-nums; text-align:center;
+        }
+        .room-input-field:focus { outline:none; border-color:var(--accent-warn); }
+        .room-input-unit  { font-size:.8rem; color:var(--muted); }
+        .room-input-ok {
+            padding:6px 14px; background:var(--accent-warn); border:none;
+            border-radius:8px; color:#000; font-size:.82rem; font-weight:700;
+            font-family:inherit; cursor:pointer;
+        }
+        .room-input-ok:active { opacity:.8; }
+
         .error { font-size:.78rem; color:var(--accent-close); text-align:center; padding:4px; }
 
         @media (prefers-reduced-motion:reduce) {
@@ -213,9 +235,12 @@
             <div class="stat-sub" id="s-feels"></div>
         </div>
         <div class="stat">
-            <div class="stat-label">Chambre estimée</div>
+            <div class="stat-label">Chambre <span id="s-in-src" style="font-weight:400;text-transform:none;letter-spacing:0">estimée</span></div>
             <div class="stat-number" id="s-in" style="color:var(--temp-hot)">--<span class="stat-unit">°C</span></div>
-            <div class="stat-sub">Sous les combles</div>
+            <div class="stat-sub">
+                <span id="room-set-link" onclick="showRoomInput()" style="cursor:pointer;text-decoration:underline;color:var(--muted)">Saisir la vraie temp</span>
+                <span id="room-clear-link" onclick="clearRoom()" style="display:none;cursor:pointer;text-decoration:underline;color:var(--muted)">Effacer</span>
+            </div>
         </div>
         <div class="stat">
             <div class="stat-label">Humidité</div>
@@ -227,6 +252,14 @@
             <div class="stat-number" id="s-rain">--<span class="stat-unit">%</span></div>
             <div class="stat-sub" id="s-rain-sub"></div>
         </div>
+    </div>
+
+    <!-- Room temp input -->
+    <div class="room-input-wrap" id="room-input-wrap" style="display:none">
+        <span class="room-input-lbl">Temp. chambre :</span>
+        <input class="room-input-field" id="room-input" type="number" min="15" max="55" step="0.5" placeholder="ex: 31">
+        <span class="room-input-unit">°C</span>
+        <button class="room-input-ok" onclick="confirmRoomTemp()">OK</button>
     </div>
 
     <!-- Hourly -->
@@ -291,12 +324,28 @@
 
     /* Estimated bonus of attic vs. outside temp by hour */
     function bonus(h) {
-        if (h >= 12 && h <= 16) return 14;
-        if (h === 11 || h === 17) return 11;
-        if (h === 10 || h === 18) return 8;
-        if (h ===  9 || h === 19) return 5;
-        if (h >= 20 && h <= 22)   return 3;
+        if (h >= 13 && h <= 16) return 7;
+        if (h === 12 || h === 17) return 6;
+        if (h === 11 || h === 18) return 5;
+        if (h === 10 || h === 19) return 3;
+        if (h >=  9 && h <= 22)   return 2;
         return 1;
+    }
+
+    /* Room temp: manual input (localStorage) overrides estimate */
+    function getRoomTemp(tOut, h) {
+        const saved = localStorage.getItem('chambre-temp');
+        if (saved) return { val: parseFloat(saved), source: 'mesurée' };
+        return { val: tOut + bonus(h), source: 'estimée' };
+    }
+
+    function saveRoomTemp(val) {
+        if (isNaN(val) || val < 15 || val > 55) return;
+        localStorage.setItem('chambre-temp', val);
+    }
+
+    function clearRoomTemp() {
+        localStorage.removeItem('chambre-temp');
     }
 
     function wx(code) {
@@ -406,6 +455,43 @@
         btn.innerHTML = `✓ Rappel confirmé pour ${_nextGoodHour}h — gardez la page ouverte`;
     }
 
+    /* Room temp input UI */
+    function updateRoomLinks() {
+        const saved = localStorage.getItem('chambre-temp');
+        document.getElementById('room-set-link').style.display   = saved ? 'none'   : 'inline';
+        document.getElementById('room-clear-link').style.display = saved ? 'inline' : 'none';
+    }
+
+    function showRoomInput() {
+        const wrap = document.getElementById('room-input-wrap');
+        wrap.style.display = 'flex';
+        const input = document.getElementById('room-input');
+        const saved = localStorage.getItem('chambre-temp');
+        if (saved) input.value = saved;
+        input.focus();
+    }
+
+    function confirmRoomTemp() {
+        const val = parseFloat(document.getElementById('room-input').value);
+        saveRoomTemp(val);
+        document.getElementById('room-input-wrap').style.display = 'none';
+        updateRoomLinks();
+        load();
+    }
+
+    function clearRoom() {
+        clearRoomTemp();
+        updateRoomLinks();
+        load();
+    }
+
+    /* Also confirm on Enter key */
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && document.getElementById('room-input-wrap').style.display !== 'none') {
+            confirmRoomTemp();
+        }
+    });
+
     /* Clock */
     function tick() {
         document.getElementById('clock').textContent =
@@ -447,7 +533,8 @@
             const humid = c.relative_humidity_2m;
             const precip= c.precipitation;
             const wCode = c.weather_code;
-            const tIn   = tOut + bonus(h);
+            const room  = getRoomTemp(tOut, h);
+            const tIn   = room.val;
             const diff  = tIn - tOut;
 
             /* Storm in next 6h */
@@ -506,7 +593,8 @@
             /* Stats */
             document.getElementById('s-out').innerHTML    = `${tOut.toFixed(1)}<span class="stat-unit">°C</span>`;
             document.getElementById('s-feels').textContent= `Ressenti ${feels.toFixed(0)}°C`;
-            document.getElementById('s-in').innerHTML     = `≥${tIn.toFixed(0)}<span class="stat-unit">°C</span>`;
+            document.getElementById('s-in').innerHTML     = `${tIn.toFixed(0)}<span class="stat-unit">°C</span>`;
+            document.getElementById('s-in-src').textContent = room.source;
             document.getElementById('s-humid').innerHTML  = `${humid}<span class="stat-unit">%</span>`;
             document.getElementById('s-humid-sub').textContent = humid > 80 ? '⚠ Trop humide' : humid > 65 ? 'Correct' : 'Sec';
             document.getElementById('s-rain').innerHTML   = `${maxRain}<span class="stat-unit">%</span>`;
@@ -609,6 +697,7 @@
         }
     }
 
+    updateRoomLinks();
     load();
     setInterval(load, 15 * 60 * 1000);
 
